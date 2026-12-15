@@ -12,6 +12,11 @@
 - index.html'de kısmi commit: yalnız kendi hunk'ların; push ETMEDEN `git checkout-index -a --prefix=<scratch>/sahne/` ile staged ağaçta `tsc` + `node scripts/rehber-kontrol.mjs` (K112). Push sonrası `gh run list`.
 - Testler: `npm run build` = tsc + `scripts/rehber-kontrol.mjs`. `KURAL_METNI_YAZ=<yol>` WhatsApp metnini yazar.
 
+### 15 Ara 2026 — belge fiyatları (1df18ba, canlıda)
+- SLES = Texapon 124,68 · NP10 yerine **Pulcra** 174,56 (ACN Kimya, tutanak 07.12.2026) · HNO3 30 · hipoklorit 14 (Nisan Klor faturası; stoğa 200 + 1260 kg girildi) · 5 L bidon 24 (Mardilya). KDV hariç. 30 test.
+- Texapon, Pulcra ve bidon tutanaktan: alış faturası/stok girişi YAPILMADI, mal gelince girilecek.
+- Teyit: Pulcra'nın tam ürün adı ve aktif oranı (doz NP10 ile 1:1 varsayıldı), hipokloritin %16 ve nitrik asidin derişimi. HCl 70, alkol ve 20 L bidon hâlâ internet fiyatı.
+
 ### 17 Kas 2026'da yapılanlar
 - **Atölye Düzeni** (`src/atolyeDuzen.ts` tek kaynak, `src/modules/duzen.ts`): 4 kazan (K1–K2 alçak, K3–K4 yüksek, 900 kg), altın kural, kurallar PDF + WhatsApp, imza "Kimya Zümre Öğretmenleri", ağır iş adaleti (taşıyıcı adları basılmaz). Asistan'da kazan seçimi + her eklemede öğretmen onayı ENGELİ.
 - Kurallara eklenenler: saf su dinamosu + hortum sifonlama, klor–asit "eklenmez", dolum sade, gözlük ihtiyaç hâlinde, 3 eldiven, telefon şeflik odasına, görevsiz giremez, soyunma odası, **şeflik odası kuralı**, değerlendirme 2 madde.
