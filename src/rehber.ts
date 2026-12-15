@@ -47,6 +47,7 @@ export const HM_REHBER: Record<string, Rehber> = {
   },
   SLES: {
     dikkat: [
+      "Bidonda Texapon yazar; reçetedeki SLES odur.",
       "SLES %70 macun kıvamındadır: SUYUN İÇİNE ekleyin, SLES'in üstüne su dökmeyin.",
       "Karıştırıcı orta hızda olsun. Çok hızlı karıştırma girdap yapar, hava hapseder ve aşırı köpürtür.",
       "Macun tamamen çözünmeden sonraki adıma geçmeyin; kazanın dibini ve kenarlarını spatulayla yoklayın.",
@@ -162,8 +163,8 @@ export const HM_REHBER: Record<string, Rehber> = {
       "Buharlaşır: kapları açık bırakmayın, buharını solumayın.",
     ],
   },
-  NP10: {
-    dikkat: ["Soğukta jelleşebilir; suya yavaşça, karıştırarak ekleyin."],
+  Pulcra: {
+    dikkat: ["Atölyede NP10 yerine Pulcra kullanılır; reçetedeki miktar Pulcra olarak tartılır.", "Soğukta jelleşebilir; suya yavaşça, karıştırarak ekleyin."],
   },
   "Köpük Kesici": {
     dikkat: ["Çok az miktardır; fazlası yüzeyde yağlı lekeler yapar. Tam tartın."],
@@ -356,7 +357,7 @@ export const URUN_REHBER: Record<string, UrunRehber> = {
     kontrol: {
       dikkat: ["🎯 pH 6,5–8 · cam ya da fayansa sıkıp silin: iz bırakmamalı."],
       sorun: [
-        { belirti: "Yüzeyde iz/leke kalıyor", neden: "NP10 fazla ya da sert su", cozum: "Tartımı kontrol edin; saf su kullanın." },
+        { belirti: "Yüzeyde iz/leke kalıyor", neden: "Pulcra fazla ya da sert su", cozum: "Tartımı kontrol edin; saf su kullanın." },
         { belirti: "Fazla köpük yapıyor", neden: "Hızlı karıştırma", cozum: "Yavaş karıştırın, köpüğün çökmesini bekleyip doldurun." },
       ],
     },
@@ -370,8 +371,8 @@ export const URUN_REHBER: Record<string, UrunRehber> = {
     kontrol: {
       dikkat: ["🎯 Bir cama sıkıp kâğıt havluyla silin: çizgi, iz, köpük kalmamalı."],
       sorun: [
-        { belirti: "Camda çizgi/iz kalıyor", neden: "Musluk suyu kullanıldı ya da NP10 fazla", cozum: "Saf su kullanın; tartımı kontrol edin." },
-        { belirti: "Camda köpük oluşuyor", neden: "NP10 fazla", cozum: "Sonraki partide NP10'u reçete değerine çekin." },
+        { belirti: "Camda çizgi/iz kalıyor", neden: "Musluk suyu kullanıldı ya da Pulcra fazla", cozum: "Saf su kullanın; tartımı kontrol edin." },
+        { belirti: "Camda köpük oluşuyor", neden: "Pulcra fazla", cozum: "Sonraki partide Pulcra'yı reçete değerine çekin." },
         { belirti: "Ürün geç kuruyor", neden: "IPA eksik ya da buharlaşmış", cozum: "Kabı kapalı tutun; tartım kaydına bakın." },
       ],
     },
@@ -428,7 +429,7 @@ export const URUN_REHBER: Record<string, UrunRehber> = {
     kontrol: {
       dikkat: ["🎯 pH 12–13. Etikete 'Alüminyum ve boyalı yüzeylerde kullanmayın, eldivenle kullanın' uyarısı yazılır."],
       sorun: [
-        { belirti: "Ürün bulanık ya da yüzeyde yağ", neden: "NP10 çözünmedi ya da esans ayrıştı", cozum: "Karıştırmayı uzatın; esansı az NP10 ile ön karışım yaparak ekleyin." },
+        { belirti: "Ürün bulanık ya da yüzeyde yağ", neden: "Pulcra çözünmedi ya da esans ayrıştı", cozum: "Karıştırmayı uzatın; esansı az Pulcra ile ön karışım yaparak ekleyin." },
         { belirti: "Yağı yeterince sökmüyor", neden: "Kostik eksik tartılmış", cozum: "pH'ı ölçün; 12'nin altındaysa öğretmene danışın." },
       ],
     },
@@ -443,7 +444,7 @@ export const URUN_REHBER: Record<string, UrunRehber> = {
       dikkat: ["🎯 pH 1–2. Kireçli bir fayansta küçük deneme: köpürerek kireci çözmeli."],
       sorun: [
         { belirti: "Kireci yeterince çözmüyor", neden: "Asit eksik tartılmış", cozum: "pH'ı ölçün; öğretmen onayıyla tamamlayın." },
-        { belirti: "Ürün bulanık", neden: "NP10 asitte iyi dağılmadı", cozum: "Karıştırmayı uzatın." },
+        { belirti: "Ürün bulanık", neden: "Pulcra asitte iyi dağılmadı", cozum: "Karıştırmayı uzatın." },
       ],
     },
   },

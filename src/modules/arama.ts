@@ -1,5 +1,5 @@
 import { store } from "../state";
-import { URUNLER, HM_LIST } from "../constants";
+import { URUNLER, HM_LIST, hmEtiket } from "../constants";
 import { $, fmt, urunAd, musAd, setHTML } from "../helpers";
 
 interface Sonuc { tur: string; id: string; ikon: string; ad: string; sub: string }
@@ -40,8 +40,8 @@ export function aramaYap(): void {
   const urn: Sonuc[] = URUNLER.filter((u) => içerir(u.ad, u.kat))
     .slice(0, 8).map((u) => ({ tur: "urun", id: u.id, ikon: "🧴", ad: u.ad, sub: u.kat }));
 
-  const hm: Sonuc[] = HM_LIST.filter((h) => içerir(h.ad))
-    .slice(0, 8).map((h) => ({ tur: "hammadde", id: h.id, ikon: "🧪", ad: h.ad, sub: "Ham madde" }));
+  const hm: Sonuc[] = HM_LIST.filter((h) => içerir(hmEtiket(h.ad)))
+    .slice(0, 8).map((h) => ({ tur: "hammadde", id: h.id, ikon: "🧪", ad: hmEtiket(h.ad), sub: "Ham madde" }));
 
   const esn: Sonuc[] = store.esanslar.filter((e) => içerir(e.ad, e.aciklama))
     .slice(0, 8).map((e) => ({ tur: "esans", id: e.id, ikon: "🌸", ad: e.ad, sub: e.aciklama || "Esans" }));

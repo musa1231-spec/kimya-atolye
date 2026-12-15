@@ -6,13 +6,13 @@ export const URUNLER: Urun[] = [
   { id: "kopuk-sabun", ad: "Köpük Sabun", kat: "Kişisel Bakım", yog: 1.02, batch: 20, ings: [["Su", 88.8], ["SLES", 7.5], ["Betain", 1.2], ["Kokamid DEA", 1.2], ["Koruyucu", 0.12], ["Esans", 0.35], ["Sitrik Asit", 0.08], ["Gliserin", 0.75]] },
   { id: "dezenfektan", ad: "El Dezenfektanı", kat: "Kişisel Bakım", yog: 0.88, batch: 5, ings: [["Su", 24.38], ["Etil Alkol", 75.0], ["Gliserin", 0.5], ["Esans", 0.12]] },
   { id: "kolonya", ad: "Kolonya", kat: "Kişisel Bakım", yog: 0.88, batch: 100, ings: [["Su", 15.0], ["Etil Alkol", 83.0], ["Esans", 2.0]] },
-  { id: "genel-temiz", ad: "Yüzey Temizleyici", kat: "Ev Temizliği", yog: 1.0, batch: 5, ings: [["Su", 95.59], ["IPA", 3.0], ["NP10", 0.9], ["Koruyucu", 0.1], ["Esans", 0.4], ["Boya", 0.01]] },
-  { id: "cam-silici", ad: "Cam Silici", kat: "Ev Temizliği", yog: 1.0, batch: 900, ings: [["Su", 95.27], ["NP10", 0.6], ["IPA", 4.0], ["Koruyucu", 0.12], ["Boya", 0.01]] },
+  { id: "genel-temiz", ad: "Yüzey Temizleyici", kat: "Ev Temizliği", yog: 1.0, batch: 5, ings: [["Su", 95.59], ["IPA", 3.0], ["Pulcra", 0.9], ["Koruyucu", 0.1], ["Esans", 0.4], ["Boya", 0.01]] },
+  { id: "cam-silici", ad: "Cam Silici", kat: "Ev Temizliği", yog: 1.0, batch: 900, ings: [["Su", 95.27], ["Pulcra", 0.6], ["IPA", 4.0], ["Koruyucu", 0.12], ["Boya", 0.01]] },
   { id: "bulasik", ad: "Bulaşık Deterjanı", kat: "Ev Temizliği", yog: 1.04, batch: 4, ings: [["Su", 90.1], ["LABSA", 1.5], ["SLES", 4.5], ["Kokamid DEA", 1.0], ["Sıvı Kostik", 0.39], ["Limon Esansı", 0.25], ["Boya", 0.01], ["Tuz", 2.25]] },
   { id: "camasir-suyu", ad: "Çamaşır Suyu", kat: "Ev Temizliği", yog: 1.07, batch: 900, ings: [["Su", 77.8], ["Hipoklorit %16", 22.2]] },
   { id: "kivamli-camasir", ad: "Kıvamlı Çamaşır Suyu", kat: "Ev Temizliği", yog: 1.06, batch: 900, ings: [["Su", 71.875], ["Kostik", 3.0], ["SLES", 5.0], ["Köpük Kesici", 0.125], ["Hipoklorit %16", 20.0]] },
-  { id: "yag-cozucu", ad: "Yağ Çözücü", kat: "Endüstriyel", yog: 1.05, batch: 400, ings: [["Su", 90.8], ["Kostik", 6.5], ["NP10", 2.5], ["Esans", 0.2]] },
-  { id: "wc-banyo", ad: "WC/Banyo Temizleyici", kat: "Endüstriyel", yog: 1.08, batch: 20, ings: [["Su", 86.15], ["Fosforik Asit", 12.0], ["NP10", 1.5], ["Esans", 0.2], ["Asit İnhibitörü", 0.15]] },
+  { id: "yag-cozucu", ad: "Yağ Çözücü", kat: "Endüstriyel", yog: 1.05, batch: 400, ings: [["Su", 90.8], ["Kostik", 6.5], ["Pulcra", 2.5], ["Esans", 0.2]] },
+  { id: "wc-banyo", ad: "WC/Banyo Temizleyici", kat: "Endüstriyel", yog: 1.08, batch: 20, ings: [["Su", 86.15], ["Fosforik Asit", 12.0], ["Pulcra", 1.5], ["Esans", 0.2], ["Asit İnhibitörü", 0.15]] },
   { id: "tuz-ruhu", ad: "Tuz Ruhu", kat: "Endüstriyel", yog: 1.15, batch: 30, ings: [["Su", 67.0], ["HCl", 33.0]] },
   { id: "kirec-coz", ad: "Kireç Çözücü", kat: "Endüstriyel", yog: 1.12, batch: 400, ings: [["Su", 67.0], ["HNO3", 33.0]] },
   { id: "kastilya-soguk", ad: "Kastilya Sabunu — Soğuk Proses", kat: "Katı Sabun", yog: 1.07, batch: 2, ings: [["Zeytinyağı", 70.0], ["Su", 21.0], ["Kostik", 9.0]] },
@@ -71,15 +71,23 @@ export const URUN_ESANS: Record<string, string> = {
 // Kasım 2026 internet piyasa taraması (12.11.2026): 25–35 kg bidon perakende ilanları,
 // KDV dahil olanlar 1,20'ye bölündü. Fatura girilen ham maddede veritabanındaki
 // SON ALIŞ fiyatı bunun yerine geçer (hm_stok.fiyat > 0). Esans, Limon Esansı,
-// Köpük Kesici, Asit İnhibitörü, Boya, HNO3: güvenilir fiyat bulunamadı/tutarlı → değişmedi.
+// Köpük Kesici, Asit İnhibitörü, Boya: güvenilir fiyat bulunamadı/tutarlı → değişmedi.
+// ATÖLYENİN KENDİ BELGELERİ (Aralık 2026, KDV hariç) — taramanın yerine geçti:
+//   SLES (Texapon) 124,68 · Pulcra (NP10 yerine) 174,56 → ACN Kimya, piyasa fiyat araştırma tutanağı 07.12.2026
+//   HNO3 30 · Hipoklorit 14 → Nisan Klor e-arşiv fatura GAR2026000000038, 07.12.2026
 export const HM_FIYAT: Record<string, number> = {
-  Su: 0.03, SLES: 250, Betain: 150, "Kokamid DEA": 180, Koruyucu: 455, Esans: 400,
-  "Sitrik Asit": 112, Gliserin: 160, Tuz: 20, IPA: 175, NP10: 160, "Hipoklorit %16": 52,
+  Su: 0.03, SLES: 124.68, Betain: 150, "Kokamid DEA": 180, Koruyucu: 455, Esans: 400,
+  "Sitrik Asit": 112, Gliserin: 160, Tuz: 20, IPA: 175, Pulcra: 174.56, "Hipoklorit %16": 14,
   LABSA: 160, "Sıvı Kostik": 58, Kostik: 80, "Fosforik Asit": 105, HCl: 70,
-  HNO3: 75, "Etil Alkol": 230, "Köpük Kesici": 120, "Limon Esansı": 280,
+  HNO3: 30, "Etil Alkol": 230, "Köpük Kesici": 120, "Limon Esansı": 280,
   "Asit İnhibitörü": 200, Zeytinyağı: 230, "Defne Yağı": 1000, Boya: 180,
 };
 export const HM_FIYAT_TARIH = "2026-11-12";
+
+// Ham maddenin bidon/faturadaki adı ya da yerine kullanıldığı madde. Stok tablosu, alış faturası
+// seçimi ve genel arama bunu gösterir: "Texapon" ya da "NP10" yazan da doğru satırı bulur.
+export const HM_DIGER_AD: Record<string, string> = { SLES: "Texapon", Pulcra: "NP10 yerine" };
+export const hmEtiket = (ad: string): string => (HM_DIGER_AD[ad] ? `${ad} (${HM_DIGER_AD[ad]})` : ad);
 
 export const HM_LIST: HamMadde[] = Object.keys(HM_FIYAT).map((ad) => ({
   id: ad.toLowerCase().replace(/\s+/g, "-").replace(/[^a-z0-9-]/g, ""),
@@ -147,9 +155,10 @@ export const SDUR = ["bekliyor", "hazırlanıyor", "hazır", "teslim edildi"] as
 
 // Varsayılan ambalaj fiyatları (₺, KDV hariç) — TEK KAYNAK: Maliyet Analizi kutularının
 // başlangıç değerleri ve Fiyat Listesi'ndeki yaklaşık maliyet buradan gelir.
-// Kasım 2026 taraması: 5 L HDPE ≈34–59 ₺, 20 L ≈175 ₺ (100+ adet kademesi), 2'li 5 L koli 22,5 ₺
+// 5 L bidon 24 ₺: Mardilya Plastik, piyasa fiyat araştırma tutanağı 07.12.2026 (5760 adet).
+// Diğerleri Kasım 2026 taraması: 20 L ≈175 ₺ (100+ adet kademesi), 2'li 5 L koli 22,5 ₺
 // (4'lü için ≈35 ₺ tahmini). 1 L bidon taranmadı.
-export const AMB_FIYAT = { p5: 45, p20: 175, p1: 18, koli: 35 };
+export const AMB_FIYAT = { p5: 24, p20: 175, p1: 18, koli: 35 };
 
 // Sevk irsaliyesinde "Gönderen" olarak basılacak atölye/okul bilgisi.
 // Gerekirse buradan güncelleyin (VKN/Vergi Dairesi dahil).
@@ -172,7 +181,7 @@ export const HM_TEHLIKE: Record<string, string> = {
   "Hipoklorit %16": "Asitle karıştırmayın — zehirli klor gazı açığa çıkar.",
   "Etil Alkol": "Yüksek oranda alev alır — ateşten uzak tutun.",
   IPA: "Kolay alev alır — ateşten uzak tutun.",
-  NP10: "Tahriş edici — göz/cilt temasından kaçının.",
+  Pulcra: "Tahriş edici — göz/cilt temasından kaçının.",
   LABSA: "Tahriş edici — göz/cilt temasından kaçının.",
 };
 

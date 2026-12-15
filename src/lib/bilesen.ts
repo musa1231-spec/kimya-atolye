@@ -16,7 +16,7 @@ export const GRUPLAR: Record<string, Grup> = {
 
 export const HM_GRUP: Record<string, string> = {
   Su: "su",
-  SLES: "aktif", LABSA: "aktif", Betain: "aktif", "Kokamid DEA": "aktif", NP10: "aktif",
+  SLES: "aktif", LABSA: "aktif", Betain: "aktif", "Kokamid DEA": "aktif", Pulcra: "aktif",
   "Etil Alkol": "alkol", IPA: "alkol",
   "Sitrik Asit": "asit", "Fosforik Asit": "asit", HCl: "asit", HNO3: "asit",
   Kostik: "baz", "Sıvı Kostik": "baz",

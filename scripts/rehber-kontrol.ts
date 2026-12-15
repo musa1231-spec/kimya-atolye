@@ -1,5 +1,5 @@
 // Tutarlılık testi: her formülasyonun üretim rehberi eksiksiz mi?
-import { URUNLER, FIYAT_LISTESI_DUZEN, HM_FIYAT } from "../src/constants";
+import { URUNLER, FIYAT_LISTESI_DUZEN, HM_FIYAT, HM_LIST, AMB_FIYAT, HM_DIGER_AD } from "../src/constants";
 import { prosesUret } from "../src/proses";
 import { HM_REHBER, URUN_REHBER, rehberTopla, ATLAMA_UYARI } from "../src/rehber";
 import { HM_GRUP } from "../src/lib/bilesen";
@@ -504,4 +504,16 @@ import { karmaSap, SAP_NAOH } from "../src/katiSabun";
     && /Şeflik odasında öğrenci kıyafeti/.test(cik) && /Şeflik odasına öğretmenin izni olmadan girilmez/.test(mt);
   if (!ok) { console.error("❌ Şeflik odası kuralı (Davranış + Çıkış listesi + WhatsApp) eksik"); process.exit(1); }
   console.log("✅ Şeflik odası kuralı: Davranış (önemli) + Çıkış listesi + WhatsApp metni");
+}
+// ── Musa Hocam (15 Ara 2026): Texapon = SLES, NP10 yerine Pulcra; fiyatlar atölyenin kendi belgelerinden ──
+{
+  const fh: string[] = [];
+  const belge: Record<string, number> = { SLES: 124.68, Pulcra: 174.56, HNO3: 30, "Hipoklorit %16": 14 };
+  for (const [ad, f] of Object.entries(belge)) if (HM_FIYAT[ad] !== f) fh.push(`${ad}: ${HM_FIYAT[ad]} ₺ (belgede ${f})`);
+  if (AMB_FIYAT.p5 !== 24) fh.push(`5 L bidon ${AMB_FIYAT.p5} ₺ (belgede 24)`);
+  for (const ad of Object.keys(HM_DIGER_AD)) if (!HM_LIST.some((h) => h.ad === ad)) fh.push(`HM_DIGER_AD '${ad}' ham madde listesinde yok`);
+  if (HM_DIGER_AD.SLES !== "Texapon") fh.push("SLES'in bidondaki adı (Texapon) yok");
+  if (/NP10(?! yerine)/.test(JSON.stringify([URUNLER, HM_REHBER, URUN_REHBER, HM_GRUP, HM_LIST, URUNLER.map(prosesUret)]))) fh.push("NP10 ham madde adı olarak geri gelmiş (Pulcra olmalı)");
+  if (fh.length) { console.error("❌ Belge fiyatları:\n  " + fh.join("\n  ")); process.exit(1); }
+  console.log("✅ Belge fiyatları: Texapon/SLES, Pulcra, nitrik asit, hipoklorit, 5 L bidon");
 }

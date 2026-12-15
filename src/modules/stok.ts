@@ -1,6 +1,6 @@
 import { store } from "../state";
 import { audit } from "../audit";
-import { URUNLER, HM_LIST } from "../constants";
+import { URUNLER, HM_LIST, hmEtiket } from "../constants";
 import {
   upsertUrunStok, upsertHmStok, updateGenelStok, insertBidonH, insertKoliH, insertAlisFatura,
 } from "../db";
@@ -96,7 +96,7 @@ export function rHm(): void {
     const st = store.hmStok[h.id] || { m: 0, min: 50, fiyat: 0 };
     const fiyat = hmFiyatId(h.id);
     const dur = st.m === 0 ? "br" : st.m < st.min ? "bam" : "bg2";
-    return `<tr><td><strong>${h.ad}</strong></td><td>${h.b}</td><td class="tr mo2">${st.m.toLocaleString()}</td>
+    return `<tr><td><strong>${hmEtiket(h.ad)}</strong></td><td>${h.b}</td><td class="tr mo2">${st.m.toLocaleString()}</td>
       <td class="tr mo2">${st.min}</td><td><span class="ba ${dur}">${st.m === 0 ? "Yok" : st.m < st.min ? "Az" : "Yeterli"}</span></td>
       <td class="tr mo2">${fiyat.toLocaleString("tr-TR")} ₺</td><td class="tr mo2">${(st.m * fiyat).toLocaleString("tr-TR", { maximumFractionDigits: 0 })} ₺</td>
       <td>${belgeBtn("hammadde", h.id)}</td></tr>`;

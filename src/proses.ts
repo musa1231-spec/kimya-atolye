@@ -28,7 +28,7 @@ export interface ProsesAdim {
 
 // ── Ham madde rolleri (her ekleme adımında ipucu) ─────────────
 export const HM_ROL: Record<string, string> = {
-  SLES: "🫧 Ana yüzey aktif — köpük ve temizlik sağlar",
+  SLES: "🫧 Texapon — ana yüzey aktif; köpük ve temizlik sağlar",
   LABSA: "🧪 Ana yüzey aktif (asidiktir, nötralize edilmeli)",
   Betain: "🧴 Köpük + cilt yumuşatıcı (amfoterik, tahrişi azaltır)",
   "Kokamid DEA": "🫧 Köpük stabilize eder ve KIVAM artırır",
@@ -41,7 +41,7 @@ export const HM_ROL: Record<string, string> = {
   HCl: "⚠️ Kuvvetli asit — suya yavaşça ekleyin (asla tersi)",
   HNO3: "⚠️ Kuvvetli asit — suya yavaşça ekleyin (asla tersi)",
   "Hipoklorit %16": "⚠️ Aktif klor — asitle ASLA karıştırmayın (zehirli gaz)",
-  NP10: "🧴 Islatıcı / yüzey aktif — kiri sökmeye yardım eder",
+  Pulcra: "🧴 NP10 yerine: Islatıcı / yüzey aktif — kiri sökmeye yardım eder",
   IPA: "💨 Çözücü — hızlı kurur, iz bırakmaz",
   "Etil Alkol": "💨 Çözücü / antiseptik (alev alır)",
   Koruyucu: "🛡️ Koruyucu — mikrop üremesini önler",
@@ -65,7 +65,7 @@ export const SAF_SU = new Set([
 function rolSira(ad: string): number {
   if (ad === "Su") return 0;
   if (["Etil Alkol", "IPA"].includes(ad)) return 1;
-  if (["SLES", "LABSA", "NP10"].includes(ad)) return 2;
+  if (["SLES", "LABSA", "Pulcra"].includes(ad)) return 2;
   if (["Betain", "Kokamid DEA", "Gliserin"].includes(ad)) return 3;
   if (["Kostik", "Sıvı Kostik"].includes(ad)) return 4;     // nötralizasyon
   if (["Sitrik Asit", "Fosforik Asit", "HCl", "HNO3", "Asit İnhibitörü"].includes(ad)) return 5;

@@ -6,7 +6,7 @@ import { store } from "./state";
 import {
   $, eminMisin, closeModal, urunSelect, setHTML, setVal, today,
 } from "./helpers";
-import { HM_LIST } from "./constants";
+import { HM_LIST, hmEtiket } from "./constants";
 
 import { initLoginScreen, doLogin, doLogout } from "./login";
 import { saatBaslat } from "./lib/saat";
@@ -191,7 +191,7 @@ function openModal(id: string): void {
     case "m-irsaliye": prepIrsaliye(); break;
     case "m-fiyat-yukle": prepFiyatYukle(); break;
     case "m-hm":
-      setHTML("hm-m", HM_LIST.map((h) => `<option value="${h.id}">${h.ad}</option>`).join(""));
+      setHTML("hm-m", HM_LIST.map((h) => `<option value="${h.id}">${hmEtiket(h.ad)}</option>`).join(""));
       ["hm-mk", "hm-bf", "hm-ted", "hm-fno", "hm-e"].forEach((x) => setVal(x, ""));
       setVal("hm-tar", today());
       break;
